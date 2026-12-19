@@ -1,0 +1,549 @@
+#!/usr/bin/env python3
+import argparse
+import csv
+import json
+import struct
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+from scapy.utils import PcapReader
+from scapy.sendrecv import sniff
+from scapy.layers.inet import IP, TCP
+from scapy.layers.inet6 import IPv6
+from scapy.packet import Raw
+
+MQTT_TYPES = {
+    1: "CONNECT", 2: "CONNACK", 3: "PUBLISH",
+    4: "PUBACK", 5: "PUBREC", 6: "PUBREL",
+    7: "PUBCOMP", 8: "SUBSCRIBE", 9: "SUBACK",
+    10: "UNSUBSCRIBE", 11: "UNSUBACK",
+    12: "PINGREQ", 13: "PINGRESP",
+    14: "DISCONNECT", 15: "AUTH",
+}
+
+# Завантаження налаштувань MQTT із конфігураційного файлу.
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "settings.json"
+
+with CONFIG_PATH.open("r", encoding="utf-8") as config_file:
+    CONFIG = json.load(config_file)
+
+MQTT_PORTS = set(CONFIG["mqtt"]["ports"])
+
+# Максимальний розмір TCP-буфера для одного напрямку.
+MAX_TCP_BUFFER = 64 * 1024  # 64 КіБ
+
+def decode_remaining_length(data, offset=1):
+    value = 0
+    multiplier = 1
+
+    for i in range(4):
+        if offset + i >= len(data):
+            return None, offset + i, "incomplete"
+
+        byte = data[offset + i]
+        value += (byte & 127) * multiplier
+
+        if not byte & 128:
+            return value, offset + i + 1, None
+
+        multiplier *= 128
+
+    return None, offset + 4, "invalid"
+def mqtt_message_length(data):
+    """Повертає повну довжину MQTT-повідомлення або None."""
+    if not data:
+        return None
+
+    remaining, body_start, error = decode_remaining_length(data, 1)
+
+    if error == "incomplete":
+        return None
+
+    if error:
+        raise ValueError(f"Некоректна MQTT-довжина: {error}")
+
+    total_length = body_start + remaining
+
+    if len(data) < total_length:
+        return None
+
+    return total_length
+
+
+def parse_mqtt(data):
+    """Розбирає MQTT-повідомлення, що починаються в TCP payload."""
+    offset = 0
+
+    while offset < len(data):
+        first = data[offset]
+        packet_type = first >> 4
+
+        if packet_type not in MQTT_TYPES:
+            break
+
+        remaining, body_start, error = decode_remaining_length(
+            data[offset:], 1
+        )
+
+        if error:
+            yield {
+                "type": MQTT_TYPES[packet_type],
+                "error": error,
+                "flags": first & 15,
+            }
+            break
+
+        end = offset + body_start + remaining
+
+        if end > len(data):
+            yield {
+                "type": MQTT_TYPES[packet_type],
+                "error": "remaining_length_exceeds_tcp_payload",
+                "flags": first & 15,
+            }
+            break
+
+        body = data[offset + body_start:end]
+               # Перевірка структурної довжини MQTT CONNECT
+        if packet_type == 1:
+            start = offset + body_start
+            available = len(data) - start
+
+            if remaining < 2 or available < 2:
+                yield {
+                    "type": "CONNECT",
+                    "error": "connect_structure_incomplete",
+                    "flags": first & 15,
+                }
+                break
+
+            name_len = int.from_bytes(data[start:start + 2], "big")
+            flags_pos = start + 2 + name_len + 1
+
+            if flags_pos + 3 > len(data):
+                yield {
+                    "type": "CONNECT",
+                    "error": "connect_structure_incomplete",
+                    "flags": first & 15,
+                }
+                break
+
+            connect_flags = data[flags_pos]
+            client_len_pos = flags_pos + 3
+
+            if client_len_pos + 2 > len(data):
+                yield {
+                    "type": "CONNECT",
+                    "error": "connect_structure_incomplete",
+                    "flags": first & 15,
+                }
+                break
+
+            client_len = int.from_bytes(
+                data[client_len_pos:client_len_pos + 2], "big"
+            )
+
+            minimum_length = (
+                client_len_pos + 2 + client_len - start
+            )
+
+            if remaining < minimum_length:
+                yield {
+                    "type": "CONNECT",
+                    "error": "connect_length_mismatch",
+                    "flags": first & 15,
+                }
+                break
+        result = {
+            "type": MQTT_TYPES[packet_type],
+            "flags": first & 15,
+            "body": body,
+            "error": None,
+        }
+
+        if packet_type == 1 and len(body) >= 7:
+            # CONNECT: protocol name, level, connect flags
+            name_len = int.from_bytes(body[0:2], "big")
+            flags_pos = 2 + name_len + 1
+
+            if flags_pos < len(body):
+                result["connect_flags"] = body[flags_pos]
+
+                client_pos = flags_pos + 1 + 2
+                if client_pos + 2 <= len(body):
+                    client_len = int.from_bytes(
+                        body[client_pos:client_pos + 2], "big"
+                    )
+                    start = client_pos + 2
+                    result["client_id"] = body[
+                        start:start + client_len
+                    ].decode("utf-8", errors="replace")
+
+          # CONNACK: код відповіді MQTT-брокера.
+        if packet_type == 2 and len(body) >= 2:
+            result["connack_code"] = body[1]
+
+        if packet_type == 3 and len(body) >= 2:
+            topic_len = int.from_bytes(body[0:2], "big")
+            if 2 + topic_len <= len(body):
+                result["topic"] = body[
+                    2:2 + topic_len
+                ].decode("utf-8", errors="replace")
+
+                qos = (first >> 1) & 3
+                payload_start = 2 + topic_len + (2 if qos else 0)
+                result["payload"] = body[payload_start:]
+
+        yield result
+        offset = end
+def append_tcp_data(buffers, next_seq, key, seq, payload):
+    """Додає послідовні TCP-байти без дублювання."""
+    if not payload:
+        return True
+
+    if key not in next_seq:
+        next_seq[key] = seq
+
+    expected = next_seq[key]
+
+    if seq > expected:
+        # Пропуск TCP-байтів: не склеюємо несуміжні дані.
+        return "TCP_GAP"
+
+    if seq < expected:
+        # Відкидаємо вже отриману частину сегмента.
+        overlap = expected - seq
+        if overlap >= len(payload):
+            return "OK"
+        payload = payload[overlap:]
+
+    # Перевірка ліміту перед додаванням нових байтів.
+    if len(buffers[key]) + len(payload) > MAX_TCP_BUFFER:
+        return "MQTT_BUFFER_OVERFLOW"
+
+    buffers[key].extend(payload)
+    next_seq[key] += len(payload)
+    return "OK"
+
+def extract_complete_mqtt(buffer):
+    """Виділяє повні MQTT-повідомлення з TCP-буфера."""
+    messages = []
+
+    while buffer:
+        try:
+            length = mqtt_message_length(buffer)
+        except ValueError:
+            # Некоректний заголовок: залишаємо дані
+            # для подальшої діагностики.
+            break
+
+        if length is None:
+            # Чекаємо наступного TCP-сегмента.
+            break
+
+        if length <= 0:
+            break
+
+        messages.append(bytes(buffer[:length]))
+        del buffer[:length]
+
+    return messages
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Початковий офлайн-аналізатор MQTT PCAP"
+    )
+    parser.add_argument("pcap", help="Шлях до PCAP або PCAPNG")
+    parser.add_argument(
+        "-o", "--output",
+        help="Шлях до CSV; за замовчуванням ~/MAN_SmartHome/results/"
+    )
+    args = parser.parse_args()
+
+    source = Path(args.pcap).expanduser().resolve()
+    if not source.is_file():
+        parser.error(f"Файл не знайдено: {source}")
+
+    output = (
+        Path(args.output).expanduser()
+        if args.output
+        else Path.home() / "MAN_SmartHome" / "results"
+             / f"{source.stem}_analysis.csv"
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    events = []
+    counts = Counter()
+    publishes = Counter()
+    publish_times = defaultdict(list)
+    connected = set()
+    seen_flows = set()
+    # Буфери для складання MQTT-повідомлень із TCP-сегментів.
+    tcp_buffers = defaultdict(bytearray)
+
+    # Очікуваний наступний TCP sequence number.
+    tcp_next_seq = {}
+    def add_event(ts, src, dst, kind, rule, evidence, confidence):
+        events.append({
+            "timestamp": ts,
+            "source_file": source.name,
+            "src_ip": src,
+            "dst_ip": dst,
+            "event": kind,
+            "rule": rule,
+            "evidence": evidence,
+            "confidence": confidence,
+        })
+
+    with PcapReader(str(source)) as capture:
+        for packet in capture:
+            if TCP not in packet:
+                continue
+
+            tcp = packet[TCP]
+            if tcp.sport not in MQTT_PORTS and tcp.dport not in MQTT_PORTS:
+                continue
+
+            if IP in packet:
+                src, dst = packet[IP].src, packet[IP].dst
+            elif IPv6 in packet:
+                src, dst = packet[IPv6].src, packet[IPv6].dst
+            else:
+                continue
+
+            # Реєстрація початкової спроби TCP-підключення до MQTT.
+            if tcp.dport in MQTT_PORTS and tcp.flags & 0x02 and not tcp.flags & 0x10:
+                ts = datetime.fromtimestamp(
+                    float(packet.time), timezone.utc
+                ).isoformat()
+
+                add_event(
+                    ts, src, dst, "TCP_SYN",
+                    "NEW_MQTT_CLIENT_CONNECTION",
+                    f"Спроба TCP-підключення до MQTT: "
+                    f"{src}:{tcp.sport} -> {dst}:{tcp.dport}",
+                    "info",
+                )
+
+            if Raw not in packet:
+                continue
+
+            data = bytes(packet[Raw].load)
+            if not data:
+                continue
+
+            ts = datetime.fromtimestamp(
+                float(packet.time), timezone.utc
+            ).isoformat()
+
+            # Орієнтуємо потік від MQTT-клієнта до брокера.
+            if tcp.dport in MQTT_PORTS:
+                flow = (src, tcp.sport, dst, tcp.dport)
+            else:
+                flow = (dst, tcp.dport, src, tcp.sport)
+
+            # Окремий буфер для кожного напрямку TCP-з'єднання.
+            direction_key = (src, tcp.sport, dst, tcp.dport)
+
+            status = append_tcp_data(
+                tcp_buffers,
+                tcp_next_seq,
+                direction_key,
+                int(tcp.seq),
+                data,
+            )
+
+            if status != "OK":
+                add_event(
+                    ts, src, dst, "TCP",
+                    status,
+                    f"TCP SEQ={tcp.seq}; payload={len(data)} байтів",
+                    "medium",
+                )
+                continue
+
+            complete_messages = extract_complete_mqtt(
+                tcp_buffers[direction_key]
+            )
+
+            mqtt_data = b"".join(complete_messages)
+
+            for msg in parse_mqtt(mqtt_data):
+                kind = msg["type"]
+                counts[kind] += 1
+                seen_flows.add(flow)
+
+                if msg["error"]:
+                    add_event(
+                        ts, src, dst, kind,
+                        "MQTT_LENGTH_ERROR",
+                        msg["error"],
+                        "medium",
+                    )
+                    continue
+
+                if kind == "CONNECT":
+                    connected.add(flow)
+
+               # Перевірка прапорців фіксованого заголовка CONNECT
+                    fixed_flags = msg.get("flags", 0)
+
+                    if fixed_flags != 0:
+                        add_event(
+                            ts, src, dst, kind,
+                            "INVALID_MQTT_FIXED_HEADER_FLAGS",
+                            f"CONNECT: fixed_header_flags=0x{fixed_flags:01x}; очікується 0x0",
+                            "high",
+                        )
+
+                    flags = msg.get("connect_flags")
+                    if flags is not None and flags & 1:
+                        add_event(
+                            ts, src, dst, kind,
+                            "CONNECT_RESERVED_FLAG",
+                            f"connect_flags=0x{flags:02x}",
+                            "high",
+                        )
+
+                    if msg.get("client_id") == "" and not (flags is not None and flags & 0x02):
+                        add_event(
+                            ts, src, dst, kind,
+                            "EMPTY_CLIENT_ID",
+                            "Client ID порожній",
+                            "medium",
+                        )
+
+                elif kind == "CONNACK":
+                    if msg.get("connack_code") == 5:
+                        add_event(
+                            ts, src, dst, kind,
+                            "MQTT_AUTH_FAILURE",
+                            "Брокер відхилив MQTT-підключення: "
+                            "CONNACK return code = 5 (Not authorized)",
+                            "high",
+                        )
+
+                elif kind == "PUBLISH":
+                    topic = msg.get("topic", "")
+                    publishes[flow] += 1
+                    publish_times[flow].append(float(packet.time))
+                    if topic == "":
+                        add_event(
+                            ts, src, dst, kind,
+                            "EMPTY_PUBLISH_TOPIC",
+                            "Назва MQTT-теми порожня",
+                            "high",
+                        )
+
+                    if flow not in connected:
+                        add_event(
+                            ts, src, dst, kind,
+                            "PUBLISH_WITHOUT_CONNECT",
+                            f"topic={topic!r}; CONNECT не спостерігався",
+                            "medium",
+                        )
+
+                    payload = msg.get("payload", b"")
+                    try:
+                        obj = json.loads(payload.decode("utf-8"))
+                        values = obj.get("values", [])
+                        extreme_fields = []
+
+                        # Старий формат: масив значень датчиків.
+                        if isinstance(values, list):
+                            for v in values:
+                                if (
+                                    isinstance(v, (int, float))
+                                    and not isinstance(v, bool)
+                                    and (v < -40 or v > 85)
+                                ):
+                                    extreme_fields.append(f"values={values}")
+                                    break
+
+                        # Окремі параметри температури та вологості.
+                        temperature = obj.get("temperature")
+                        humidity = obj.get("humidity")
+
+                        if (
+                            isinstance(temperature, (int, float))
+                            and not isinstance(temperature, bool)
+                            and (temperature < -40 or temperature > 85)
+                        ):
+                            extreme_fields.append(
+                                f"temperature={temperature}"
+                            )
+
+                        if (
+                            isinstance(humidity, (int, float))
+                            and not isinstance(humidity, bool)
+                            and (humidity < 0 or humidity > 100)
+                        ):
+                            extreme_fields.append(
+                                f"humidity={humidity}"
+                            )
+
+                        if extreme_fields:
+                            add_event(
+                                ts, src, dst, kind,
+                                "EXTREME_SENSOR_VALUE",
+                                f"topic={topic!r}; "
+                                + "; ".join(extreme_fields),
+                                "medium",
+                            )
+                    except (ValueError, UnicodeDecodeError, AttributeError):
+                        pass
+
+    # Підсумкове правило: багато PUBLISH в одному напрямленому потоці.
+    # Виявлення надмірної частоти MQTT PUBLISH
+    RATE_THRESHOLD = 20
+    WINDOW_SECONDS = 1.0
+
+    for flow, timestamps in publish_times.items():
+        timestamps.sort()
+        left = 0
+
+        for right, current_time in enumerate(timestamps):
+            while current_time - timestamps[left] >= WINDOW_SECONDS:
+                left += 1
+
+            count = right - left + 1
+
+            if count > RATE_THRESHOLD:
+                event_time = datetime.fromtimestamp(
+                    current_time, timezone.utc
+                ).isoformat()
+
+                add_event(
+                    event_time, flow[0], flow[2], "PUBLISH",
+                    "HIGH_PUBLISH_RATE",
+                    f"{count} PUBLISH за інтервал до 1 с; "
+                    f"потік {flow[0]}:{flow[1]} -> "
+                    f"{flow[2]}:{flow[3]}",
+                    "medium",
+                )
+                break
+
+    fields = [
+        "timestamp", "source_file", "src_ip", "dst_ip",
+        "event", "rule", "evidence", "confidence",
+    ]
+
+    with output.open("w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.DictWriter(file, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(events)
+
+    print(f"\nФайл: {source.name}")
+    print(f"TCP-потоків із даними на порту 1883: {len(seen_flows)}")
+    print("Розпізнані MQTT-повідомлення:")
+    for name, total in sorted(counts.items()):
+        print(f"  {name}: {total}")
+    print(f"Знайдено подій для перевірки: {len(events)}")
+    print(f"CSV збережено: {output}")
+   
+# Попередження тимчасово вимкнено
+
+
+if __name__ == "__main__":
+    main()

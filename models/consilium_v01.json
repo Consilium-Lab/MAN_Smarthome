@@ -1,0 +1,43 @@
+{
+  "name": "Consilium",
+  "version": "0.1",
+  "features": [
+    "source_type",
+    "scenario_id",
+    "sensor_value",
+    "sensor_present",
+    "unique_port_count",
+    "ports_present",
+    "syn_count",
+    "syn_present",
+    "time_window_seconds",
+    "window_present"
+  ],
+  "scenarios": [
+    "temperature",
+    "light",
+    "door",
+    "motion",
+    "port_scan",
+    "syn_flood"
+  ],
+  "training_samples": 900,
+  "test_samples": 300,
+  "accuracy": 0.9933333333333333,
+  "confusion_matrix": [
+    [
+      200,
+      0
+    ],
+    [
+      2,
+      98
+    ]
+  ],
+  "dataset": "synthetic_v01.csv",
+  "limitations": [
+    "Synthetic training and testing",
+    "Door and motion have no positive examples",
+    "Not validated on real cyberattacks"
+  ]
+}

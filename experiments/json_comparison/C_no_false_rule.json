@@ -1,0 +1,38 @@
+{
+  "event_id": "MQTT-baa74b4151e4",
+  "timestamp": "2026-11-10T07:13:23.093580+00:00",
+  "source": {
+    "type": "live"
+  },
+  "network": {
+    "client_ip": "198.51.100.84",
+    "client_port": 46326,
+    "broker_ip": "198.51.100.159",
+    "broker_port": 1883
+  },
+  "mqtt": {
+    "message_type": "PUBLISH",
+    "topic": "android/sensor"
+  },
+  "observations": {
+    "values": [
+      -15.433107,
+      -55.404312,
+      -13.599308,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "topic='android/sensor'; values=[-15.433107, -55.404312, -13.599308, 0.0, 0.0, 0.0]",
+    "confidence": "medium",
+    "sensor_type": "android.sensor.accelerometer_uncalibrated"
+  },
+  "detected_rules": [],
+  "initial_risk": null,
+  "ai_analysis": {
+    "local_qwen": null,
+    "remote_gpt": null,
+    "remote_gemini": null
+  },
+  "final_decision": null
+}

@@ -1,0 +1,40 @@
+{
+  "model_id": "context",
+  "method": "MLPClassifier.partial_fit",
+  "source_model": "./models/consilium_v04_context.joblib",
+  "source_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+  "approved_journal_sha256": "6f2da437d71b1d50b2840b198c873c881f792f3aae33980827c92de233bd018f",
+  "training_event_ids": [
+    "MQTT-2e0c16c0939e"
+  ],
+  "feature_names": [
+    "source_type",
+    "scenario_id",
+    "sensor_value",
+    "sensor_present",
+    "unique_port_count",
+    "ports_present",
+    "syn_count",
+    "syn_present",
+    "time_window_seconds",
+    "window_present",
+    "armed",
+    "armed_present",
+    "light_expected_off",
+    "light_expected_off_present",
+    "connection_count",
+    "connection_count_present",
+    "mean_interval_seconds",
+    "mean_interval_present",
+    "interval_cv",
+    "interval_cv_present",
+    "binary_sensor_value",
+    "sensor_armed_interaction",
+    "light_context_active",
+    "light_value_in_context"
+  ],
+  "approved_samples": 1,
+  "weight_difference_l2": 0.01736723291588035,
+  "independent_validation": false,
+  "production_replaced": false
+}

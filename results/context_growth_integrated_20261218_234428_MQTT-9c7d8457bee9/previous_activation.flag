@@ -1,0 +1,8 @@
+{
+  "graph_path": "results/context_growth_integrated_20261127_105025_MQTT-2ff305260f38/context_candidate.npz",
+  "graph_sha256": "4911e25cfc462569ca0470e74e4c7b583d43a8df97f15b99656de902abd39973",
+  "parameter_count": 551,
+  "parent_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+  "approved_event_id": "MQTT-2ff305260f38",
+  "human_approved_deployment": true
+}

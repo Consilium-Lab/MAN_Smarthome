@@ -1,0 +1,60 @@
+{
+  "model_id": "context",
+  "version": "0.4",
+  "feature_names": [
+    "source_type",
+    "scenario_id",
+    "sensor_value",
+    "sensor_present",
+    "unique_port_count",
+    "ports_present",
+    "syn_count",
+    "syn_present",
+    "time_window_seconds",
+    "window_present",
+    "armed",
+    "armed_present",
+    "light_expected_off",
+    "light_expected_off_present",
+    "connection_count",
+    "connection_count_present",
+    "mean_interval_seconds",
+    "mean_interval_present",
+    "interval_cv",
+    "interval_cv_present",
+    "binary_sensor_value",
+    "sensor_armed_interaction",
+    "light_context_active",
+    "light_value_in_context"
+  ],
+  "feature_count": 24,
+  "training_samples": 600,
+  "dataset_sha256": "3003638f559027b4325a028416a18a7ce293cea9e3e0ae1abf7641980f4fb4f4",
+  "training_accuracy": 1.0,
+  "training_confusion_matrix": [
+    [
+      300,
+      0
+    ],
+    [
+      0,
+      300
+    ]
+  ],
+  "control_passed": 13,
+  "control_total": 14,
+  "control_failures": [
+    {
+      "scenario": "light",
+      "observations": {
+        "light": 100,
+        "armed": 1,
+        "light_expected_off": 1
+      },
+      "expected": 1,
+      "predicted": 0
+    }
+  ],
+  "supports_partial_fit": true,
+  "independent_validation": false
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+ROOT="$(dirname "$(dirname "$(readlink -f "$0")")")"
+cd "$ROOT"
+exec "$ROOT/.venv/bin/python" -u traffic_generator.py "$@"

@@ -1,0 +1,20 @@
+=======================================================
+Smart Home Network Guard
+=======================================================
+Hub IP: 127.0.0.1
+Threshold: 5 ports
+Window: 15.0 seconds
+Output: experiments/legacy_network_adaptation_v01/live_Tt5uLE/network.jsonl
+Mode: LIVE (lo)
+Для завершення натисніть Ctrl+C
+=======================================================
+[NETWORK OBSERVATION] ports= 1 SYN= 1 event= NET-6fddc0ae35c3
+
+[NETWORK] Зупиняємо моніторинг...
+
+Підсумок Network Guard
+Виявлено подій: 0
+Завершених спостережень: 1
+Незавершених вікон: 0
+Очікують верифікації: 0
+JSONL: experiments/legacy_network_adaptation_v01/live_Tt5uLE/network.jsonl

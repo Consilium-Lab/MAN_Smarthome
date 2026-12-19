@@ -1,0 +1,26 @@
+{
+  "model_id": "legacy",
+  "method": "MLPClassifier.partial_fit",
+  "source_model": "./models/consilium_v03.joblib",
+  "source_model_sha256": "fea7be12de2f907cd7985dba33d4fba0462a56f20e86692cf87a23ba624d6d17",
+  "approved_journal_sha256": "2cbe05c72ef96a765c78f85257681f2a2c274dd9cbde34c638cdd7ea30c2aa47",
+  "training_event_ids": [
+    "NET-26c171c2428f"
+  ],
+  "feature_names": [
+    "source_type",
+    "scenario_id",
+    "sensor_value",
+    "sensor_present",
+    "unique_port_count",
+    "ports_present",
+    "syn_count",
+    "syn_present",
+    "time_window_seconds",
+    "window_present"
+  ],
+  "approved_samples": 1,
+  "weight_difference_l2": 0.03915490690921812,
+  "independent_validation": false,
+  "production_replaced": false
+}

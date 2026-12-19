@@ -1,0 +1,272 @@
+{
+  "branch_id": "light_precision_j6",
+  "feature_name": "sensor_value",
+  "gate": [
+    1,
+    4,
+    1
+  ],
+  "training_values": [
+    -100.15,
+    -40.0,
+    -0.1,
+    -0.0001,
+    0.0,
+    1e-05,
+    0.0001,
+    0.001,
+    0.005,
+    0.05,
+    0.2
+  ],
+  "training_labels": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "parent_parameters": 549,
+  "results": [
+    {
+      "number": 1,
+      "transform": "asinh",
+      "scale": 0.0001,
+      "weight": -0.8829524943139869,
+      "bias": -0.726744180337943,
+      "anchors": [],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "near_zero_contrast",
+          "correct": 4,
+          "total": 6,
+          "minimum": 6,
+          "training_value_overlap": 1,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0.4885574570069883,
+            0.4441098361434448,
+            0.3259096008592733,
+            0.27984203312639194,
+            0.1440978664038767,
+            0.018263815311009405
+          ]
+        }
+      ],
+      "issues": [
+        "near_zero_contrast: insufficient accuracy"
+      ],
+      "guard": null,
+      "accepted": false
+    },
+    {
+      "number": 2,
+      "transform": "asinh",
+      "scale": 1e-05,
+      "weight": -0.920132081382624,
+      "bias": -1.319885576659177,
+      "anchors": [],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "near_zero_contrast",
+          "correct": 6,
+          "total": 6,
+          "minimum": 6,
+          "training_value_overlap": 1,
+          "predictions": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0.7841831317176827,
+            0.7256933707035063,
+            0.21083733116977796,
+            0.05543277680246714,
+            0.011538538232226963,
+            0.001076643126254899
+          ]
+        }
+      ],
+      "issues": [],
+      "guard": {
+        "accepted": true,
+        "issues": [],
+        "metrics": [
+          {
+            "dataset": "historical_holdout",
+            "type": "protected",
+            "total": 44,
+            "changed": 0,
+            "activations": 36
+          },
+          {
+            "dataset": "original_context_data",
+            "type": "protected",
+            "total": 600,
+            "changed": 0,
+            "activations": 200
+          },
+          {
+            "dataset": "active_live_J5",
+            "type": "protected",
+            "total": 8,
+            "changed": 0,
+            "activations": 4
+          },
+          {
+            "dataset": "nonnegative_light_controls",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 32
+          },
+          {
+            "dataset": "gemini_approved_event",
+            "type": "labelled",
+            "total": 1,
+            "parent_correct": 0,
+            "candidate_correct": 1,
+            "corrected": 1,
+            "regressions": 0,
+            "gain": 1,
+            "activations": 1
+          },
+          {
+            "dataset": "new_small_negative_values",
+            "type": "labelled",
+            "total": 12,
+            "parent_correct": 0,
+            "candidate_correct": 12,
+            "corrected": 12,
+            "regressions": 0,
+            "gain": 12,
+            "activations": 12
+          }
+        ]
+      },
+      "accepted": true
+    }
+  ],
+  "selected": {
+    "number": 2,
+    "transform": "asinh",
+    "scale": 1e-05,
+    "weight": -0.920132081382624,
+    "bias": -1.319885576659177,
+    "anchors": [],
+    "training_correct": 11,
+    "training_total": 11,
+    "branch_checks": [
+      {
+        "name": "near_zero_contrast",
+        "correct": 6,
+        "total": 6,
+        "minimum": 6,
+        "training_value_overlap": 1,
+        "predictions": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scores": [
+          0.7841831317176827,
+          0.7256933707035063,
+          0.21083733116977796,
+          0.05543277680246714,
+          0.011538538232226963,
+          0.001076643126254899
+        ]
+      }
+    ],
+    "issues": [],
+    "guard": {
+      "accepted": true,
+      "issues": [],
+      "metrics": [
+        {
+          "dataset": "historical_holdout",
+          "type": "protected",
+          "total": 44,
+          "changed": 0,
+          "activations": 36
+        },
+        {
+          "dataset": "original_context_data",
+          "type": "protected",
+          "total": 600,
+          "changed": 0,
+          "activations": 200
+        },
+        {
+          "dataset": "active_live_J5",
+          "type": "protected",
+          "total": 8,
+          "changed": 0,
+          "activations": 4
+        },
+        {
+          "dataset": "nonnegative_light_controls",
+          "type": "protected",
+          "total": 32,
+          "changed": 0,
+          "activations": 32
+        },
+        {
+          "dataset": "gemini_approved_event",
+          "type": "labelled",
+          "total": 1,
+          "parent_correct": 0,
+          "candidate_correct": 1,
+          "corrected": 1,
+          "regressions": 0,
+          "gain": 1,
+          "activations": 1
+        },
+        {
+          "dataset": "new_small_negative_values",
+          "type": "labelled",
+          "total": 12,
+          "parent_correct": 0,
+          "candidate_correct": 12,
+          "corrected": 12,
+          "regressions": 0,
+          "gain": 12,
+          "activations": 12
+        }
+      ]
+    },
+    "accepted": true
+  },
+  "accepted": true,
+  "production_changed": false,
+  "approved_event_id": "MQTT-52918ee8fe35",
+  "parent_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+  "approval_journal_sha256": "196d6a5d61b08de5ad1e290d2051c82d6e9c1c3665c7e568174de55e674efb8c",
+  "candidate_sha256": "4d21b0c4d4ccdb62d964b00744ff11276332a06aaa5a9acc2cf246e3a5bc15d1",
+  "before_score": 0.37967382001280353,
+  "after_score": 0.8082804630603658
+}

@@ -1,0 +1,19 @@
+{
+  "event_id": "NET-07b323640a6c",
+  "network": {
+    "client_ip": "192.0.2.253",
+    "target_ip": "192.0.2.159"
+  },
+  "observations": {
+    "unique_ports": [
+      1883,
+      5000,
+      8080,
+      8883,
+      9001
+    ],
+    "unique_port_count": 5,
+    "time_window_seconds": 15.0
+  },
+  "mqtt": null
+}

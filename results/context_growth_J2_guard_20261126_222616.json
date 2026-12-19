@@ -1,0 +1,558 @@
+{
+  "experiment": "J2_GUARD_COMPATIBILITY",
+  "old_guard_sha256": "8a94589ec96915bfc6b88124e3ef0e13ba5eda756a4ed9c8768d082d2647ad6a",
+  "new_guard_sha256": "e550f0ed4c00e04b70be874d54a3e965b71b0a75b4b43a00e6aa7fa48a379081",
+  "parent_sha256": "a5e6185066c1d06071678896b1fce216208700c8309be5829d44a9eb8716f82b",
+  "candidate_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+  "protected_checks": 839,
+  "labelled_checks": 164,
+  "results": [
+    {
+      "candidate": "TRAINED_C6",
+      "old_guard": {
+        "accepted": true,
+        "issues": [],
+        "metrics": [
+          {
+            "dataset": "HISTORY",
+            "type": "protected",
+            "total": 44,
+            "changed": 0,
+            "activations": 8
+          },
+          {
+            "dataset": "ORIGINAL_DATASET",
+            "type": "protected",
+            "total": 600,
+            "changed": 0,
+            "activations": 400
+          },
+          {
+            "dataset": "LIGHT_PROBES",
+            "type": "protected",
+            "total": 68,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_FRESH",
+            "type": "protected",
+            "total": 84,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_STRESS",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIVE_H3",
+            "type": "protected",
+            "total": 11,
+            "changed": 0,
+            "activations": 4
+          },
+          {
+            "dataset": "BINARY_BASELINE",
+            "type": "labelled",
+            "total": 52,
+            "parent_correct": 24,
+            "candidate_correct": 52,
+            "corrected": 28,
+            "regressions": 0,
+            "gain": 28,
+            "activations": 52
+          },
+          {
+            "dataset": "BINARY_CONTROL",
+            "type": "labelled",
+            "total": 80,
+            "parent_correct": 32,
+            "candidate_correct": 80,
+            "corrected": 48,
+            "regressions": 0,
+            "gain": 48,
+            "activations": 80
+          },
+          {
+            "dataset": "SENSITIVITY_LIMIT",
+            "type": "labelled",
+            "total": 32,
+            "parent_correct": 8,
+            "candidate_correct": 8,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 32
+          }
+        ]
+      },
+      "new_guard": {
+        "accepted": true,
+        "issues": [],
+        "metrics": [
+          {
+            "dataset": "HISTORY",
+            "type": "protected",
+            "total": 44,
+            "changed": 0,
+            "activations": 8
+          },
+          {
+            "dataset": "ORIGINAL_DATASET",
+            "type": "protected",
+            "total": 600,
+            "changed": 0,
+            "activations": 400
+          },
+          {
+            "dataset": "LIGHT_PROBES",
+            "type": "protected",
+            "total": 68,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_FRESH",
+            "type": "protected",
+            "total": 84,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_STRESS",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIVE_H3",
+            "type": "protected",
+            "total": 11,
+            "changed": 0,
+            "activations": 4
+          },
+          {
+            "dataset": "BINARY_BASELINE",
+            "type": "labelled",
+            "total": 52,
+            "parent_correct": 24,
+            "candidate_correct": 52,
+            "corrected": 28,
+            "regressions": 0,
+            "gain": 28,
+            "activations": 52
+          },
+          {
+            "dataset": "BINARY_CONTROL",
+            "type": "labelled",
+            "total": 80,
+            "parent_correct": 32,
+            "candidate_correct": 80,
+            "corrected": 48,
+            "regressions": 0,
+            "gain": 48,
+            "activations": 80
+          },
+          {
+            "dataset": "SENSITIVITY_LIMIT",
+            "type": "labelled",
+            "total": 32,
+            "parent_correct": 8,
+            "candidate_correct": 8,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 32
+          }
+        ]
+      },
+      "identical": true
+    },
+    {
+      "candidate": "BAD_WEIGHTS",
+      "old_guard": {
+        "accepted": false,
+        "issues": [
+          "HISTORY: 2 protected decisions changed",
+          "ORIGINAL_DATASET: 66 protected decisions changed",
+          "LIVE_H3: 2 protected decisions changed",
+          "BINARY_BASELINE: 2 regressions",
+          "BINARY_BASELINE: insufficient improvement",
+          "BINARY_BASELINE: insufficient accuracy",
+          "BINARY_CONTROL: 2 regressions",
+          "BINARY_CONTROL: insufficient improvement",
+          "BINARY_CONTROL: insufficient accuracy"
+        ],
+        "metrics": [
+          {
+            "dataset": "HISTORY",
+            "type": "protected",
+            "total": 44,
+            "changed": 2,
+            "activations": 8
+          },
+          {
+            "dataset": "ORIGINAL_DATASET",
+            "type": "protected",
+            "total": 600,
+            "changed": 66,
+            "activations": 400
+          },
+          {
+            "dataset": "LIGHT_PROBES",
+            "type": "protected",
+            "total": 68,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_FRESH",
+            "type": "protected",
+            "total": 84,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_STRESS",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIVE_H3",
+            "type": "protected",
+            "total": 11,
+            "changed": 2,
+            "activations": 4
+          },
+          {
+            "dataset": "BINARY_BASELINE",
+            "type": "labelled",
+            "total": 52,
+            "parent_correct": 24,
+            "candidate_correct": 28,
+            "corrected": 6,
+            "regressions": 2,
+            "gain": 4,
+            "activations": 52
+          },
+          {
+            "dataset": "BINARY_CONTROL",
+            "type": "labelled",
+            "total": 80,
+            "parent_correct": 32,
+            "candidate_correct": 44,
+            "corrected": 14,
+            "regressions": 2,
+            "gain": 12,
+            "activations": 80
+          },
+          {
+            "dataset": "SENSITIVITY_LIMIT",
+            "type": "labelled",
+            "total": 32,
+            "parent_correct": 8,
+            "candidate_correct": 16,
+            "corrected": 8,
+            "regressions": 0,
+            "gain": 8,
+            "activations": 32
+          }
+        ]
+      },
+      "new_guard": {
+        "accepted": false,
+        "issues": [
+          "HISTORY: 2 protected decisions changed",
+          "ORIGINAL_DATASET: 66 protected decisions changed",
+          "LIVE_H3: 2 protected decisions changed",
+          "BINARY_BASELINE: 2 regressions",
+          "BINARY_BASELINE: insufficient improvement",
+          "BINARY_BASELINE: insufficient accuracy",
+          "BINARY_CONTROL: 2 regressions",
+          "BINARY_CONTROL: insufficient improvement",
+          "BINARY_CONTROL: insufficient accuracy"
+        ],
+        "metrics": [
+          {
+            "dataset": "HISTORY",
+            "type": "protected",
+            "total": 44,
+            "changed": 2,
+            "activations": 8
+          },
+          {
+            "dataset": "ORIGINAL_DATASET",
+            "type": "protected",
+            "total": 600,
+            "changed": 66,
+            "activations": 400
+          },
+          {
+            "dataset": "LIGHT_PROBES",
+            "type": "protected",
+            "total": 68,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_FRESH",
+            "type": "protected",
+            "total": 84,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_STRESS",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIVE_H3",
+            "type": "protected",
+            "total": 11,
+            "changed": 2,
+            "activations": 4
+          },
+          {
+            "dataset": "BINARY_BASELINE",
+            "type": "labelled",
+            "total": 52,
+            "parent_correct": 24,
+            "candidate_correct": 28,
+            "corrected": 6,
+            "regressions": 2,
+            "gain": 4,
+            "activations": 52
+          },
+          {
+            "dataset": "BINARY_CONTROL",
+            "type": "labelled",
+            "total": 80,
+            "parent_correct": 32,
+            "candidate_correct": 44,
+            "corrected": 14,
+            "regressions": 2,
+            "gain": 12,
+            "activations": 80
+          },
+          {
+            "dataset": "SENSITIVITY_LIMIT",
+            "type": "labelled",
+            "total": 32,
+            "parent_correct": 8,
+            "candidate_correct": 16,
+            "corrected": 8,
+            "regressions": 0,
+            "gain": 8,
+            "activations": 32
+          }
+        ]
+      },
+      "identical": true
+    },
+    {
+      "candidate": "DISABLED",
+      "old_guard": {
+        "accepted": false,
+        "issues": [
+          "New branch disabled"
+        ],
+        "metrics": []
+      },
+      "new_guard": {
+        "accepted": false,
+        "issues": [
+          "New branch disabled"
+        ],
+        "metrics": []
+      },
+      "identical": true
+    },
+    {
+      "candidate": "NO_IMPROVEMENT",
+      "old_guard": {
+        "accepted": false,
+        "issues": [
+          "BINARY_BASELINE: insufficient improvement",
+          "BINARY_BASELINE: insufficient accuracy",
+          "BINARY_CONTROL: insufficient improvement",
+          "BINARY_CONTROL: insufficient accuracy"
+        ],
+        "metrics": [
+          {
+            "dataset": "HISTORY",
+            "type": "protected",
+            "total": 44,
+            "changed": 0,
+            "activations": 8
+          },
+          {
+            "dataset": "ORIGINAL_DATASET",
+            "type": "protected",
+            "total": 600,
+            "changed": 0,
+            "activations": 400
+          },
+          {
+            "dataset": "LIGHT_PROBES",
+            "type": "protected",
+            "total": 68,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_FRESH",
+            "type": "protected",
+            "total": 84,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_STRESS",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIVE_H3",
+            "type": "protected",
+            "total": 11,
+            "changed": 0,
+            "activations": 4
+          },
+          {
+            "dataset": "BINARY_BASELINE",
+            "type": "labelled",
+            "total": 52,
+            "parent_correct": 24,
+            "candidate_correct": 24,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 52
+          },
+          {
+            "dataset": "BINARY_CONTROL",
+            "type": "labelled",
+            "total": 80,
+            "parent_correct": 32,
+            "candidate_correct": 32,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 80
+          },
+          {
+            "dataset": "SENSITIVITY_LIMIT",
+            "type": "labelled",
+            "total": 32,
+            "parent_correct": 8,
+            "candidate_correct": 8,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 32
+          }
+        ]
+      },
+      "new_guard": {
+        "accepted": false,
+        "issues": [
+          "BINARY_BASELINE: insufficient improvement",
+          "BINARY_BASELINE: insufficient accuracy",
+          "BINARY_CONTROL: insufficient improvement",
+          "BINARY_CONTROL: insufficient accuracy"
+        ],
+        "metrics": [
+          {
+            "dataset": "HISTORY",
+            "type": "protected",
+            "total": 44,
+            "changed": 0,
+            "activations": 8
+          },
+          {
+            "dataset": "ORIGINAL_DATASET",
+            "type": "protected",
+            "total": 600,
+            "changed": 0,
+            "activations": 400
+          },
+          {
+            "dataset": "LIGHT_PROBES",
+            "type": "protected",
+            "total": 68,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_FRESH",
+            "type": "protected",
+            "total": 84,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_STRESS",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIVE_H3",
+            "type": "protected",
+            "total": 11,
+            "changed": 0,
+            "activations": 4
+          },
+          {
+            "dataset": "BINARY_BASELINE",
+            "type": "labelled",
+            "total": 52,
+            "parent_correct": 24,
+            "candidate_correct": 24,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 52
+          },
+          {
+            "dataset": "BINARY_CONTROL",
+            "type": "labelled",
+            "total": 80,
+            "parent_correct": 32,
+            "candidate_correct": 32,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 80
+          },
+          {
+            "dataset": "SENSITIVITY_LIMIT",
+            "type": "labelled",
+            "total": 32,
+            "parent_correct": 8,
+            "candidate_correct": 8,
+            "corrected": 0,
+            "regressions": 0,
+            "gain": 0,
+            "activations": 32
+          }
+        ]
+      },
+      "identical": true
+    }
+  ],
+  "production_changed": false
+}

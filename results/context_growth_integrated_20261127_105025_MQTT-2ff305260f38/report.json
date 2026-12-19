@@ -1,0 +1,419 @@
+{
+  "branch_id": "light_precision_MQTT_2ff305260f38",
+  "feature_name": "sensor_value",
+  "gate": [
+    1,
+    4,
+    1
+  ],
+  "training_values": [
+    -100.15,
+    -40.0,
+    -0.1,
+    -0.0001,
+    0.0,
+    1e-05,
+    0.0001,
+    0.001,
+    0.005,
+    0.05,
+    0.2
+  ],
+  "training_labels": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "parent_parameters": 549,
+  "results": [
+    {
+      "number": 1,
+      "transform": "asinh",
+      "scale": 0.0001,
+      "weight": -0.8829524943139869,
+      "bias": -0.726744180337943,
+      "anchors": [],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "near_zero_contrast",
+          "correct": 4,
+          "total": 6,
+          "minimum": 6,
+          "training_value_overlap": 1,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0.4885574570069883,
+            0.4441098361434448,
+            0.3259096008592733,
+            0.27984203312639194,
+            0.1440978664038767,
+            0.018263815311009405
+          ]
+        }
+      ],
+      "issues": [
+        "near_zero_contrast: insufficient accuracy"
+      ],
+      "guard": null,
+      "accepted": false
+    },
+    {
+      "number": 2,
+      "transform": "asinh",
+      "scale": 1e-05,
+      "weight": -0.920132081382624,
+      "bias": -1.319885576659177,
+      "anchors": [],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "near_zero_contrast",
+          "correct": 6,
+          "total": 6,
+          "minimum": 6,
+          "training_value_overlap": 1,
+          "predictions": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0.7841831317176827,
+            0.7256933707035063,
+            0.21083733116977796,
+            0.05543277680246714,
+            0.011538538232226963,
+            0.001076643126254899
+          ]
+        }
+      ],
+      "issues": [],
+      "guard": {
+        "accepted": true,
+        "issues": [],
+        "metrics": [
+          {
+            "dataset": "historical_holdout",
+            "type": "protected",
+            "total": 44,
+            "changed": 0,
+            "activations": 36
+          },
+          {
+            "dataset": "original_context_data",
+            "type": "protected",
+            "total": 600,
+            "changed": 0,
+            "activations": 200
+          },
+          {
+            "dataset": "active_live_J5",
+            "type": "protected",
+            "total": 8,
+            "changed": 0,
+            "activations": 4
+          },
+          {
+            "dataset": "nonnegative_light_controls",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 32
+          },
+          {
+            "dataset": "gemini_approved_event",
+            "type": "labelled",
+            "total": 1,
+            "parent_correct": 0,
+            "candidate_correct": 1,
+            "corrected": 1,
+            "regressions": 0,
+            "gain": 1,
+            "activations": 1
+          },
+          {
+            "dataset": "small_negative_values",
+            "type": "labelled",
+            "total": 12,
+            "parent_correct": 0,
+            "candidate_correct": 12,
+            "corrected": 12,
+            "regressions": 0,
+            "gain": 12,
+            "activations": 12
+          }
+        ]
+      },
+      "accepted": true
+    }
+  ],
+  "selected": {
+    "number": 2,
+    "transform": "asinh",
+    "scale": 1e-05,
+    "weight": -0.920132081382624,
+    "bias": -1.319885576659177,
+    "anchors": [],
+    "training_correct": 11,
+    "training_total": 11,
+    "branch_checks": [
+      {
+        "name": "near_zero_contrast",
+        "correct": 6,
+        "total": 6,
+        "minimum": 6,
+        "training_value_overlap": 1,
+        "predictions": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scores": [
+          0.7841831317176827,
+          0.7256933707035063,
+          0.21083733116977796,
+          0.05543277680246714,
+          0.011538538232226963,
+          0.001076643126254899
+        ]
+      }
+    ],
+    "issues": [],
+    "guard": {
+      "accepted": true,
+      "issues": [],
+      "metrics": [
+        {
+          "dataset": "historical_holdout",
+          "type": "protected",
+          "total": 44,
+          "changed": 0,
+          "activations": 36
+        },
+        {
+          "dataset": "original_context_data",
+          "type": "protected",
+          "total": 600,
+          "changed": 0,
+          "activations": 200
+        },
+        {
+          "dataset": "active_live_J5",
+          "type": "protected",
+          "total": 8,
+          "changed": 0,
+          "activations": 4
+        },
+        {
+          "dataset": "nonnegative_light_controls",
+          "type": "protected",
+          "total": 32,
+          "changed": 0,
+          "activations": 32
+        },
+        {
+          "dataset": "gemini_approved_event",
+          "type": "labelled",
+          "total": 1,
+          "parent_correct": 0,
+          "candidate_correct": 1,
+          "corrected": 1,
+          "regressions": 0,
+          "gain": 1,
+          "activations": 1
+        },
+        {
+          "dataset": "small_negative_values",
+          "type": "labelled",
+          "total": 12,
+          "parent_correct": 0,
+          "candidate_correct": 12,
+          "corrected": 12,
+          "regressions": 0,
+          "gain": 12,
+          "activations": 12
+        }
+      ]
+    },
+    "accepted": true
+  },
+  "accepted": true,
+  "production_changed": false,
+  "approved_event_id": "MQTT-2ff305260f38",
+  "parent_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+  "approved_record": {
+    "timestamp": "2026-11-27T08:50:22.503339+00:00",
+    "event_id": "MQTT-2ff305260f38",
+    "model_id": "context",
+    "label_type": "anomaly",
+    "scenario": "light",
+    "mlp_prediction_before_training": 0,
+    "gemini_proposed_label": 1,
+    "features": [
+      1.0,
+      2.0,
+      -0.0001,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -0.0001
+    ],
+    "feature_names": [
+      "source_type",
+      "scenario_id",
+      "sensor_value",
+      "sensor_present",
+      "unique_port_count",
+      "ports_present",
+      "syn_count",
+      "syn_present",
+      "time_window_seconds",
+      "window_present",
+      "armed",
+      "armed_present",
+      "light_expected_off",
+      "light_expected_off_present",
+      "connection_count",
+      "connection_count_present",
+      "mean_interval_seconds",
+      "mean_interval_present",
+      "interval_cv",
+      "interval_cv_present",
+      "binary_sensor_value",
+      "sensor_armed_interaction",
+      "light_context_active",
+      "light_value_in_context"
+    ],
+    "label": 1,
+    "label_source": "gemini_review_human_approved",
+    "gemini_model": "gemini-3.5-flash-lite",
+    "gemini_analysis": {
+      "anomaly_label": "ANOMALY",
+      "risk_level": "low",
+      "threat_type": "Аномалія датчика (недійсне фізичне значення)",
+      "escalation_potential": "unknown",
+      "recommended_monitoring": "Моніторинг показників датчика освітленості та стану MQTT-брокера.",
+      "explanation": "Отримане значення освітленості -0.0001 є фізично неможливим для датчика світла, що класифікується як аномалія. Лабораторне правило не спрацювало через негативне значення. Ескалацію неможливо передбачити з цього єдиного спостереження через відсутність тренду."
+    },
+    "original_event": {
+      "event_id": "MQTT-2ff305260f38",
+      "timestamp": "2026-11-27T08:49:02.731943+00:00",
+      "source": {
+        "type": "live"
+      },
+      "network": {
+        "client_ip": "127.0.0.1",
+        "client_port": 54818,
+        "broker_ip": "127.0.0.1",
+        "broker_port": 1883
+      },
+      "mqtt": {
+        "message_type": "PUBLISH",
+        "topic": "smarthome/sensors/light"
+      },
+      "observations": {
+        "light": -0.0001,
+        "armed": 1,
+        "light_expected_state": "OFF",
+        "light_expected_off": 1,
+        "evidence": "light=-0.0001",
+        "confidence": "high"
+      },
+      "detected_rules": [
+        "SENSOR_OBSERVATION"
+      ],
+      "initial_risk": null,
+      "ai_analysis": {
+        "local_qwen": null,
+        "remote_gpt": null,
+        "remote_gemini": null
+      },
+      "final_decision": null
+    },
+    "original_events": [
+      {
+        "event_id": "MQTT-2ff305260f38",
+        "timestamp": "2026-11-27T08:49:02.731943+00:00",
+        "source": {
+          "type": "live"
+        },
+        "network": {
+          "client_ip": "127.0.0.1",
+          "client_port": 54818,
+          "broker_ip": "127.0.0.1",
+          "broker_port": 1883
+        },
+        "mqtt": {
+          "message_type": "PUBLISH",
+          "topic": "smarthome/sensors/light"
+        },
+        "observations": {
+          "light": -0.0001,
+          "armed": 1,
+          "light_expected_state": "OFF",
+          "light_expected_off": 1,
+          "evidence": "light=-0.0001",
+          "confidence": "high"
+        },
+        "detected_rules": [
+          "SENSOR_OBSERVATION"
+        ],
+        "initial_risk": null,
+        "ai_analysis": {
+          "local_qwen": null,
+          "remote_gpt": null,
+          "remote_gemini": null
+        },
+        "final_decision": null
+      }
+    ],
+    "source_event_ids": [
+      "MQTT-2ff305260f38"
+    ],
+    "training_approved": true
+  },
+  "candidate_sha256": "4911e25cfc462569ca0470e74e4c7b583d43a8df97f15b99656de902abd39973",
+  "before_score": 0.37967382001280353,
+  "after_score": 0.8082804630603658
+}

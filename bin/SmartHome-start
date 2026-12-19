@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -e
+ROOT="$(dirname "$(dirname "$(readlink -f "$0")")")"
+cd "$ROOT"
+
+echo "[START] Відкриваємо термінал генератора..."
+
+xfce4-terminal \
+    --title="SmartHome Generator" \
+    --hold \
+    --command="$ROOT/bin/generator_SH-start" &
+
+echo "[START] Запускаємо основний комплекс..."
+
+exec env AI_BACKEND="${AI_BACKEND:-mlp}" \
+    "$ROOT/.venv/bin/python" -u main.py \
+    --iface lo --hub-ip 127.0.0.1 "$@"

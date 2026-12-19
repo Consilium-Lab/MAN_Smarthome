@@ -1,0 +1,38 @@
+{
+  "version": "0.3",
+  "dataset": "consilium/data/synthetic_v03.csv",
+  "features": [
+    "source_type",
+    "scenario_id",
+    "sensor_value",
+    "sensor_present",
+    "unique_port_count",
+    "ports_present",
+    "syn_count",
+    "syn_present",
+    "time_window_seconds",
+    "window_present"
+  ],
+  "training_samples": 900,
+  "test_samples": 300,
+  "accuracy": 0.9933333333333333,
+  "balanced_accuracy": 0.9933333333333334,
+  "confusion_matrix": [
+    [
+      148,
+      2
+    ],
+    [
+      0,
+      150
+    ]
+  ],
+  "scenarios": {
+    "temperature": 200,
+    "light": 200,
+    "motion": 200,
+    "syn_flood": 200,
+    "door": 200,
+    "port_scan": 200
+  }
+}

@@ -1,0 +1,137 @@
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'nonexistent_test_iface_999'
+tshark: There is no device named "nonexistent_test_iface_999".
+(No such device exists)
+0 packets captured
+Capturing on 'nonexistent_test_iface_999'
+tshark: There is no device named "nonexistent_test_iface_999".
+(No such device exists)
+0 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+5 packets captured
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'Loopback: lo'
+12 packets captured
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'Loopback: lo'
+7 packets captured
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'Loopback: lo'
+0 packets captured
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'Loopback: lo'
+10 packets captured
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'Loopback: lo'
+5 packets captured
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'Loopback: lo'
+0 packets captured
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'nonexistent29118'
+tshark: There is no device named "nonexistent29118".
+(No such device exists)
+0 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+5 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+3 packets captured
+Capturing on 'wlo1'
+70 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+67 packets captured
+Capturing on 'Loopback: lo'
+14 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+4 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+51 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+2 packets captured
+Capturing on 'Loopback: lo'
+10 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+6 packets captured
+Capturing on 'Loopback: lo'
+5 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+38 packets captured
+Capturing on 'Loopback: lo'
+11 packets captured
+Capturing on 'Loopback: lo'
+10 packets captured
+Capturing on 'Loopback: lo'
+30 packets captured
+Capturing on 'Loopback: lo'
+26 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+6 packets captured
+Capturing on 'Loopback: lo'
+3 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+40 packets captured
+Capturing on 'Loopback: lo'
+26 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+11 packets captured
+Capturing on 'Loopback: lo'
+5 packets captured
+Capturing on 'Loopback: lo'
+4 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+0 packets captured
+Capturing on 'Loopback: lo'
+11 packets captured
+Capturing on 'Loopback: lo'
+4 packets captured
+Capturing on 'Loopback: lo'
+3 packets captured
+Capturing on 'Loopback: lo'
+4 packets captured
+Capturing on 'Loopback: lo'
+1 packet captured
+Capturing on 'Loopback: lo'
+2 packets captured
+Capturing on 'Loopback: lo'
+96 packets captured

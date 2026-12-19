@@ -1,0 +1,2 @@
+﻿timestamp,source_file,src_ip,dst_ip,event,rule,evidence,confidence
+2026-11-04T21:21:53.940703+00:00,LIVE,192.0.2.253,192.0.2.159,TCP_SYN,NEW_MQTT_CLIENT_CONNECTION,Спроба TCP-підключення до MQTT: 192.0.2.253:46944 -> 192.0.2.159:1883,info

@@ -1,0 +1,30 @@
+{
+  "snapshot_type": "before_first_gemini_incremental_training",
+  "created_at_utc": "2026-11-24T12:08:36.161814+00:00",
+  "project": "MAN Smart Home Portable",
+  "description": "Pretrained MLP weights before first human-approved Gemini incremental training",
+  "python_version": "3.12.3",
+  "numpy_version": "2.5.5",
+  "sklearn_version": "1.9.1",
+  "joblib_version": "1.6.0",
+  "models": {
+    "legacy": {
+      "source": "models/consilium_v03.joblib",
+      "snapshot": "models/baselines_before_first_gemini_training/consilium_v03_BEFORE_FIRST_TRAINING.joblib",
+      "sha256": "fea7be12de2f907cd7985dba33d4fba0462a56f20e86692cf87a23ba624d6d17",
+      "size_bytes": 37585
+    },
+    "context": {
+      "source": "models/consilium_v04_context.joblib",
+      "snapshot": "models/baselines_before_first_gemini_training/consilium_v04_context_BEFORE_FIRST_TRAINING.joblib",
+      "sha256": "3076d95c1032d5dc3b96dbfa29df36c821e633eba49ac3a040c8446b6305d9ce",
+      "size_bytes": 31217
+    },
+    "beacon": {
+      "source": "models/consilium_v04_beacon.joblib",
+      "snapshot": "models/baselines_before_first_gemini_training/consilium_v04_beacon_BEFORE_FIRST_TRAINING.joblib",
+      "sha256": "10c9bc0a52daf28eb2d7698fd3fc2c30ddd8a23047d8cb5934afde68840a8ad4",
+      "size_bytes": 38657
+    }
+  }
+}

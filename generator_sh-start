@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")"
+cd "$ROOT"
+
+if [[ ! -x "$ROOT/.venv/bin/python" ]]; then
+    echo "[ERROR] Python-середовище не знайдено"
+    echo "Спочатку налаштуйте Smart Home"
+    exit 1
+fi
+
+
+exec "$ROOT/.venv/bin/python" -u traffic_generator.py "$@"

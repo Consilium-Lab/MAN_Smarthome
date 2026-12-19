@@ -1,0 +1,856 @@
+{
+  "branch_id": "binary_validity_c6",
+  "feature_name": "binary_sensor_value",
+  "gate": [
+    1,
+    24,
+    1
+  ],
+  "training_values": [
+    0.0,
+    1.0,
+    -4.0,
+    -0.25,
+    0.025,
+    0.25,
+    0.75,
+    0.975,
+    1.025,
+    1.5,
+    4.0
+  ],
+  "training_labels": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "parent_parameters": 547,
+  "results": [
+    {
+      "number": 1,
+      "transform": "anchor_distance",
+      "scale": 0.002499999999999991,
+      "weight": 1.2900414368742175,
+      "bias": -2.524347128107255,
+      "anchors": [
+        0.0,
+        1.0
+      ],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "FRESH_DIAGNOSTIC",
+          "correct": 13,
+          "total": 17,
+          "minimum": 17,
+          "training_value_overlap": 0,
+          "predictions": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scores": [
+            0.9999940963824897,
+            0.9995190607940169,
+            0.9351684629538233,
+            0.434722418211931,
+            0.434722418211931,
+            0.8638323711798274,
+            0.9784005433608197,
+            0.9907044160115762,
+            0.9907044160115762,
+            0.9784005433608197,
+            0.8638323711798275,
+            0.43472241821193136,
+            0.4347224182119267,
+            0.8638323711798271,
+            0.9964560307059597,
+            0.9997911038360113,
+            0.9999940193421337
+          ]
+        },
+        {
+          "name": "STRESS_DIAGNOSTIC",
+          "correct": 2,
+          "total": 10,
+          "minimum": 10,
+          "training_value_overlap": 2,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0.11699647322011811,
+            0.07779006126156615,
+            0.07416888404501543,
+            0.07779006126156615,
+            0.11699647322011811,
+            0.11699647322011811,
+            0.07779006126156573,
+            0.07416888404501543,
+            0.07779006126156573,
+            0.11699647322011264
+          ]
+        }
+      ],
+      "issues": [
+        "FRESH_DIAGNOSTIC: insufficient accuracy",
+        "STRESS_DIAGNOSTIC: insufficient accuracy"
+      ],
+      "guard": null,
+      "accepted": false
+    },
+    {
+      "number": 2,
+      "transform": "anchor_distance",
+      "scale": 0.0002499999999999991,
+      "weight": 1.0577589695864402,
+      "bias": -3.3283797304920375,
+      "anchors": [
+        0.0,
+        1.0
+      ],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "FRESH_DIAGNOSTIC",
+          "correct": 17,
+          "total": 17,
+          "minimum": 17,
+          "training_value_overlap": 0,
+          "predictions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scores": [
+            0.9999840982960932,
+            0.9994135230364903,
+            0.9665944038463842,
+            0.7170365869799742,
+            0.7170365869799742,
+            0.936473322240836,
+            0.9866606210398345,
+            0.9933417007773767,
+            0.9933417007773767,
+            0.9866606210398345,
+            0.936473322240836,
+            0.7170365869799743,
+            0.7170365869799709,
+            0.936473322240836,
+            0.996983485652488,
+            0.9997039737047356,
+            0.9999839283487125
+          ]
+        },
+        {
+          "name": "STRESS_DIAGNOSTIC",
+          "correct": 2,
+          "total": 10,
+          "minimum": 10,
+          "training_value_overlap": 2,
+          "predictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "scores": [
+            0.2473718250646755,
+            0.0513772186051971,
+            0.03461032665978705,
+            0.0513772186051971,
+            0.2473718250646755,
+            0.24737182506467562,
+            0.05137721860519501,
+            0.03461032665978705,
+            0.05137721860519501,
+            0.2473718250646544
+          ]
+        }
+      ],
+      "issues": [
+        "STRESS_DIAGNOSTIC: insufficient accuracy"
+      ],
+      "guard": null,
+      "accepted": false
+    },
+    {
+      "number": 3,
+      "transform": "anchor_distance",
+      "scale": 2.499999999999991e-05,
+      "weight": 0.8910616133779288,
+      "bias": -3.874614180260351,
+      "anchors": [
+        0.0,
+        1.0
+      ],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "FRESH_DIAGNOSTIC",
+          "correct": 17,
+          "total": 17,
+          "minimum": 17,
+          "training_value_overlap": 0,
+          "predictions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scores": [
+            0.9999659881476187,
+            0.9992897163235802,
+            0.9784525032571655,
+            0.8537062053634373,
+            0.8537062053634373,
+            0.9625864875758482,
+            0.990110611859674,
+            0.99449944421666,
+            0.99449944421666,
+            0.990110611859674,
+            0.9625864875758482,
+            0.8537062053634373,
+            0.8537062053634357,
+            0.962586487575848,
+            0.9971779277331928,
+            0.9996006688930043,
+            0.9999656821980836
+          ]
+        },
+        {
+          "name": "STRESS_DIAGNOSTIC",
+          "correct": 6,
+          "total": 10,
+          "minimum": 10,
+          "training_value_overlap": 2,
+          "predictions": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "scores": [
+            0.5075446119377487,
+            0.11835548622492179,
+            0.020340039888696832,
+            0.11835548622492179,
+            0.5075446119377487,
+            0.5075446119377488,
+            0.11835548622491184,
+            0.020340039888696832,
+            0.11835548622491184,
+            0.5075446119377242
+          ]
+        }
+      ],
+      "issues": [
+        "STRESS_DIAGNOSTIC: insufficient accuracy"
+      ],
+      "guard": null,
+      "accepted": false
+    },
+    {
+      "number": 4,
+      "transform": "anchor_distance",
+      "scale": 2.499999999999991e-06,
+      "weight": 0.7733944861523933,
+      "bias": -4.288528995183866,
+      "anchors": [
+        0.0,
+        1.0
+      ],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "FRESH_DIAGNOSTIC",
+          "correct": 17,
+          "total": 17,
+          "minimum": 17,
+          "training_value_overlap": 0,
+          "predictions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scores": [
+            0.9999437329920905,
+            0.9992134801401462,
+            0.9847389936134208,
+            0.9157742402189958,
+            0.9157742402189958,
+            0.9752526188291273,
+            0.9922579074179444,
+            0.9953503328898431,
+            0.9953503328898431,
+            0.9922579074179444,
+            0.9752526188291273,
+            0.9157742402189958,
+            0.915774240218995,
+            0.9752526188291273,
+            0.9973954366236807,
+            0.9995228505972256,
+            0.9999432939564358
+          ]
+        },
+        {
+          "name": "STRESS_DIAGNOSTIC",
+          "correct": 6,
+          "total": 10,
+          "minimum": 10,
+          "training_value_overlap": 2,
+          "predictions": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "scores": [
+            0.7070944537222305,
+            0.289179374787889,
+            0.013539272275638926,
+            0.289179374787889,
+            0.7070944537222305,
+            0.7070944537222306,
+            0.28917937478787153,
+            0.013539272275638926,
+            0.28917937478787153,
+            0.7070944537222128
+          ]
+        }
+      ],
+      "issues": [
+        "STRESS_DIAGNOSTIC: insufficient accuracy"
+      ],
+      "guard": null,
+      "accepted": false
+    },
+    {
+      "number": 5,
+      "transform": "anchor_distance",
+      "scale": 2.499999999999991e-07,
+      "weight": 0.6858572125374057,
+      "bias": -4.6196573011807285,
+      "anchors": [
+        0.0,
+        1.0
+      ],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "FRESH_DIAGNOSTIC",
+          "correct": 17,
+          "total": 17,
+          "minimum": 17,
+          "training_value_overlap": 0,
+          "predictions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scores": [
+            0.9999205655864739,
+            0.9991762921342793,
+            0.9885487330057902,
+            0.9467931235225168,
+            0.9467931235225168,
+            0.9823783897024366,
+            0.9937363002742777,
+            0.9960165912073697,
+            0.9960165912073697,
+            0.9937363002742777,
+            0.9823783897024366,
+            0.946793123522517,
+            0.9467931235225164,
+            0.9823783897024366,
+            0.9976178863848886,
+            0.9994711963800631,
+            0.9999200161899379
+          ]
+        },
+        {
+          "name": "STRESS_DIAGNOSTIC",
+          "correct": 6,
+          "total": 10,
+          "minimum": 10,
+          "training_value_overlap": 2,
+          "predictions": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "scores": [
+            0.8240855383245217,
+            0.49125912482637263,
+            0.009759977156299471,
+            0.49125912482637263,
+            0.8240855383245217,
+            0.8240855383245217,
+            0.49125912482635375,
+            0.009759977156299471,
+            0.49125912482635375,
+            0.8240855383245107
+          ]
+        }
+      ],
+      "issues": [
+        "STRESS_DIAGNOSTIC: insufficient accuracy"
+      ],
+      "guard": null,
+      "accepted": false
+    },
+    {
+      "number": 6,
+      "transform": "anchor_distance",
+      "scale": 2.499999999999991e-08,
+      "weight": 0.6185609356524403,
+      "bias": -4.90024983356462,
+      "anchors": [
+        0.0,
+        1.0
+      ],
+      "training_correct": 11,
+      "training_total": 11,
+      "branch_checks": [
+        {
+          "name": "FRESH_DIAGNOSTIC",
+          "correct": 17,
+          "total": 17,
+          "minimum": 17,
+          "training_value_overlap": 0,
+          "predictions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scores": [
+            0.9998994358521655,
+            0.9991710733347919,
+            0.9910854980535659,
+            0.9639743059349564,
+            0.9639743059349564,
+            0.9868324005477503,
+            0.9948314056563309,
+            0.9965648732310206,
+            0.9965648732310206,
+            0.9948314056563309,
+            0.9868324005477506,
+            0.9639743059349564,
+            0.9639743059349559,
+            0.9868324005477503,
+            0.9978398402638172,
+            0.9994441898989089,
+            0.9998988087866162
+          ]
+        },
+        {
+          "name": "STRESS_DIAGNOSTIC",
+          "correct": 10,
+          "total": 10,
+          "minimum": 10,
+          "training_value_overlap": 2,
+          "predictions": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "scores": [
+            0.889256423824278,
+            0.6590085377339551,
+            0.007389708564357572,
+            0.6590085377339551,
+            0.889256423824278,
+            0.8892564238242782,
+            0.6590085377339397,
+            0.007389708564357572,
+            0.6590085377339397,
+            0.8892564238242714
+          ]
+        }
+      ],
+      "issues": [],
+      "guard": {
+        "accepted": true,
+        "issues": [],
+        "metrics": [
+          {
+            "dataset": "HISTORY",
+            "type": "protected",
+            "total": 44,
+            "changed": 0,
+            "activations": 8
+          },
+          {
+            "dataset": "ORIGINAL_DATASET",
+            "type": "protected",
+            "total": 600,
+            "changed": 0,
+            "activations": 400
+          },
+          {
+            "dataset": "LIGHT_PROBES",
+            "type": "protected",
+            "total": 68,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_FRESH",
+            "type": "protected",
+            "total": 84,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIGHT_STRESS",
+            "type": "protected",
+            "total": 32,
+            "changed": 0,
+            "activations": 0
+          },
+          {
+            "dataset": "LIVE_H3",
+            "type": "protected",
+            "total": 11,
+            "changed": 0,
+            "activations": 4
+          },
+          {
+            "dataset": "BINARY_BASELINE",
+            "type": "labelled",
+            "total": 52,
+            "parent_correct": 24,
+            "candidate_correct": 52,
+            "corrected": 28,
+            "regressions": 0,
+            "gain": 28,
+            "activations": 52
+          }
+        ]
+      },
+      "accepted": true
+    }
+  ],
+  "selected": {
+    "number": 6,
+    "transform": "anchor_distance",
+    "scale": 2.499999999999991e-08,
+    "weight": 0.6185609356524403,
+    "bias": -4.90024983356462,
+    "anchors": [
+      0.0,
+      1.0
+    ],
+    "training_correct": 11,
+    "training_total": 11,
+    "branch_checks": [
+      {
+        "name": "FRESH_DIAGNOSTIC",
+        "correct": 17,
+        "total": 17,
+        "minimum": 17,
+        "training_value_overlap": 0,
+        "predictions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "scores": [
+          0.9998994358521655,
+          0.9991710733347919,
+          0.9910854980535659,
+          0.9639743059349564,
+          0.9639743059349564,
+          0.9868324005477503,
+          0.9948314056563309,
+          0.9965648732310206,
+          0.9965648732310206,
+          0.9948314056563309,
+          0.9868324005477506,
+          0.9639743059349564,
+          0.9639743059349559,
+          0.9868324005477503,
+          0.9978398402638172,
+          0.9994441898989089,
+          0.9998988087866162
+        ]
+      },
+      {
+        "name": "STRESS_DIAGNOSTIC",
+        "correct": 10,
+        "total": 10,
+        "minimum": 10,
+        "training_value_overlap": 2,
+        "predictions": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "scores": [
+          0.889256423824278,
+          0.6590085377339551,
+          0.007389708564357572,
+          0.6590085377339551,
+          0.889256423824278,
+          0.8892564238242782,
+          0.6590085377339397,
+          0.007389708564357572,
+          0.6590085377339397,
+          0.8892564238242714
+        ]
+      }
+    ],
+    "issues": [],
+    "guard": {
+      "accepted": true,
+      "issues": [],
+      "metrics": [
+        {
+          "dataset": "HISTORY",
+          "type": "protected",
+          "total": 44,
+          "changed": 0,
+          "activations": 8
+        },
+        {
+          "dataset": "ORIGINAL_DATASET",
+          "type": "protected",
+          "total": 600,
+          "changed": 0,
+          "activations": 400
+        },
+        {
+          "dataset": "LIGHT_PROBES",
+          "type": "protected",
+          "total": 68,
+          "changed": 0,
+          "activations": 0
+        },
+        {
+          "dataset": "LIGHT_FRESH",
+          "type": "protected",
+          "total": 84,
+          "changed": 0,
+          "activations": 0
+        },
+        {
+          "dataset": "LIGHT_STRESS",
+          "type": "protected",
+          "total": 32,
+          "changed": 0,
+          "activations": 0
+        },
+        {
+          "dataset": "LIVE_H3",
+          "type": "protected",
+          "total": 11,
+          "changed": 0,
+          "activations": 4
+        },
+        {
+          "dataset": "BINARY_BASELINE",
+          "type": "labelled",
+          "total": 52,
+          "parent_correct": 24,
+          "candidate_correct": 52,
+          "corrected": 28,
+          "regressions": 0,
+          "gain": 28,
+          "activations": 52
+        }
+      ]
+    },
+    "accepted": true
+  },
+  "accepted": true,
+  "production_changed": false,
+  "experiment": "J24_UNIVERSAL_TRAINER",
+  "parent_sha256": "a5e6185066c1d06071678896b1fce216208700c8309be5829d44a9eb8716f82b",
+  "reference_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+  "candidate_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+  "weight_error": 0.0,
+  "bias_error": 0.0,
+  "equivalence_checks": 1003,
+  "maximum_score_error": 0.0,
+  "post_selection": [
+    {
+      "dataset": "binary_baseline",
+      "correct": 52,
+      "total": 52,
+      "corrected": 28,
+      "regressions": 0
+    },
+    {
+      "dataset": "control",
+      "correct": 80,
+      "total": 80,
+      "corrected": 48,
+      "regressions": 0
+    },
+    {
+      "dataset": "sensitivity_limit",
+      "correct": 8,
+      "total": 32,
+      "corrected": 0,
+      "regressions": 0
+    }
+  ]
+}

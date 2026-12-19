@@ -1,0 +1,52 @@
+[
+  {
+    "model_requested": "deepseek-r1:1.5b",
+    "model_reported": "deepseek-r1:1.5b",
+    "elapsed_seconds": 134.77,
+    "load_seconds": 5.29,
+    "prompt_eval_seconds": 51.49,
+    "eval_seconds": 77.873,
+    "eval_tokens": 160,
+    "done_reason": "length",
+    "valid_json": false,
+    "answer": "",
+    "thinking": "Alright, so I'm trying to figure out how to analyze this event as a smart home cybersecurity analyst. Let me break it down step by step.\n\nFirst, I see the event_id is TEST-NORMAL-MQTT-001. That seems like a test event with normal MQTT data. The source is synthetic, which means it's probably not from a real network, so I can't rely on any real data from the network. The network has a client IP at 192.168.1.50 and a target IP at 192.168.1.10, with a target port of 1883. The MQTT message type is PUBLISH, so it's sending data to another device. The message",
+    "parsed": null
+  },
+  {
+    "model_requested": "smollm2:1.7b",
+    "model_reported": "smollm2:1.7b",
+    "elapsed_seconds": 99.6,
+    "load_seconds": 6.389,
+    "prompt_eval_seconds": 73.546,
+    "eval_seconds": 19.638,
+    "eval_tokens": 44,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"low\",\n  \"threat_type\": \"none\",\n  \"explanation\": \"The event is a normal MQTT publish with no observed threats or anomalies.\"\n}",
+    "thinking": null,
+    "parsed": {
+      "risk_level": "low",
+      "threat_type": "none",
+      "explanation": "The event is a normal MQTT publish with no observed threats or anomalies."
+    }
+  },
+  {
+    "model_requested": "qwen2.5:1.5b",
+    "model_reported": "qwen2.5:1.5b",
+    "elapsed_seconds": 83.59,
+    "load_seconds": 5.025,
+    "prompt_eval_seconds": 65.068,
+    "eval_seconds": 13.468,
+    "eval_tokens": 34,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"low\",\n  \"threat_type\": \"none\",\n  \"explanation\": \"正常MQTT通信，无异常行为\"\n}",
+    "thinking": null,
+    "parsed": {
+      "risk_level": "low",
+      "threat_type": "none",
+      "explanation": "正常MQTT通信，无异常行为"
+    }
+  }
+]

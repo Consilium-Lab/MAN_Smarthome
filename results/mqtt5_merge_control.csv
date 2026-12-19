@@ -1,0 +1,3 @@
+﻿timestamp,source_file,src_ip,dst_ip,event,rule,evidence,confidence
+2026-11-02T20:33:02.052310+00:00,mqtt5_unknown_alias_test.pcap,192.0.2.10,192.0.2.20,TCP_SYN,NEW_MQTT_CLIENT_CONNECTION,Спроба TCP-підключення до MQTT: 192.0.2.10:45000 -> 192.0.2.20:1883,info
+2026-11-02T20:33:02.053501+00:00,mqtt5_unknown_alias_test.pcap,192.0.2.10,192.0.2.20,PUBLISH,EMPTY_PUBLISH_TOPIC,Назва MQTT-теми порожня,high

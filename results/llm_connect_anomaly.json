@@ -1,0 +1,26 @@
+[
+  {
+    "model": "smollm2:1.7b",
+    "total_s": 102.26,
+    "load_s": 0.015,
+    "prompt_s": 52.845,
+    "generation_s": 48.972,
+    "prompt_tokens": 220,
+    "generated_tokens": 76,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"medium\",\n  \"threat_type\": \"MQTT Connectivity\",\n  \"explanation\": \"The network event indicates a medium risk of MQTT connectivity issues, with 30 rejected connections and 3 accepted connections. The source IP count is 1, and the time window is 60 seconds.\"\n}"
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "total_s": 65.87,
+    "load_s": 0.007,
+    "prompt_s": 44.292,
+    "generation_s": 21.536,
+    "prompt_tokens": 187,
+    "generated_tokens": 42,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"high\",\n  \"threat_type\": \"man-in-the-middle\",\n  \"explanation\": \"Multiple rejected MQTT CONNECT attempts suggest a potential man-in-the-middle attack.\"\n}"
+  }
+]

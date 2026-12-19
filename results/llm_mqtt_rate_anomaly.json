@@ -1,0 +1,26 @@
+[
+  {
+    "model": "smollm2:1.7b",
+    "total_s": 82.95,
+    "load_s": 5.105,
+    "prompt_s": 51.458,
+    "generation_s": 26.291,
+    "prompt_tokens": 215,
+    "generated_tokens": 60,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"high\",\n  \"threat_type\": \"mqtt rate\",\n  \"explanation\": \"The observed increase in messages per second from 5 to 200 indicates a potential security risk due to the high rate of messages being sent.\"\n}"
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "total_s": 74.97,
+    "load_s": 4.78,
+    "prompt_s": 48.71,
+    "generation_s": 21.356,
+    "prompt_tokens": 185,
+    "generated_tokens": 53,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"high\",\n  \"threat_type\": \"Man-in-the-Middle (MitM)\",\n  \"explanation\": \"Increased message rate suggests potential MitM attack where unauthorized devices could be eavesdropping or altering data.\"\n}"
+  }
+]

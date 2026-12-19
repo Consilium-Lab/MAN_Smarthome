@@ -1,0 +1,20 @@
+{
+  "model": "MLP model D",
+  "seed": 11,
+  "architecture": [
+    5,
+    12,
+    6,
+    1
+  ],
+  "training_samples": 2180,
+  "features": [
+    "unique_port_count",
+    "syn_packet_count",
+    "time_window_seconds",
+    "syn_packets_per_second",
+    "authorized"
+  ],
+  "dataset": "synthetic",
+  "sklearn_version": "1.9.1"
+}

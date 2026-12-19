@@ -1,0 +1,30 @@
+[
+  {
+    "model": "smollm2:1.7b",
+    "total_s": 72.23,
+    "prompt_s": 48.624,
+    "generation_s": 18.915,
+    "prompt_tokens": 235,
+    "generated_tokens": 50,
+    "done_reason": "stop",
+    "valid_json": true,
+    "risk_level": "medium",
+    "threat_type": "Synthetic",
+    "explanation": "The event involves a synthetic network event, which could indicate potential security threats from unauthorized access or malicious activities.",
+    "raw_answer": "{\n  \"risk_level\": \"medium\",\n  \"threat_type\": \"Synthetic\",\n  \"explanation\": \"The event involves a synthetic network event, which could indicate potential security threats from unauthorized access or malicious activities.\"\n}"
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "total_s": 67.2,
+    "prompt_s": 45.856,
+    "generation_s": 18.144,
+    "prompt_tokens": 202,
+    "generated_tokens": 44,
+    "done_reason": "stop",
+    "valid_json": true,
+    "risk_level": "high",
+    "threat_type": "Man-in-the-Middle",
+    "explanation": "Unencrypted MQTT message suggests potential for eavesdropping and unauthorized access.",
+    "raw_answer": "{\n  \"risk_level\": \"high\",\n  \"threat_type\": \"Man-in-the-Middle\",\n  \"explanation\": \"Unencrypted MQTT message suggests potential for eavesdropping and unauthorized access.\"\n}"
+  }
+]

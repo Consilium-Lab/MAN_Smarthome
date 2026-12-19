@@ -1,0 +1,21 @@
+NETWORK SECURITY KNOWLEDGE
+
+PORT SCANNING:
+One source contacts multiple different destination ports on the same host.
+Evidence: several distinct destination ports within a time window.
+A port scan does not prove successful intrusion.
+
+SYN FLOOD:
+A source sends a large number of TCP SYN packets to a target, often within a short period.
+Evidence: unusually high SYN packet rate, often targeting one service.
+A few SYN packets are not sufficient evidence.
+
+BRUTE FORCE:
+Repeated authentication attempts against a service, often with failed logins.
+Evidence: multiple authentication failures within a time window.
+Connecting to a login port alone does not prove brute force.
+
+GENERAL RULE:
+Classify threats using observed evidence only.
+Do not invent missing packet flags, authentication failures, or successful attacks.
+If evidence is insufficient, report insufficient evidence.

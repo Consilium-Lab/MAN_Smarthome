@@ -1,0 +1,48 @@
+{
+  "type": "synthetic_holdout_b0_v01",
+  "created_at_utc": "2026-11-24T16:55:37.435920+00:00",
+  "baseline_sha256": {
+    "legacy": "fea7be12de2f907cd7985dba33d4fba0462a56f20e86692cf87a23ba624d6d17",
+    "context": "3076d95c1032d5dc3b96dbfa29df36c821e633eba49ac3a040c8446b6305d9ce",
+    "beacon": "10c9bc0a52daf28eb2d7698fd3fc2c30ddd8a23047d8cb5934afde68840a8ad4"
+  },
+  "note": "Synthetic control data with rule-defined labels. Feature overlap is reported. Not proof of real-world generalization.",
+  "datasets": {
+    "legacy": {
+      "file": "legacy_holdout_b0_v01.csv",
+      "sha256": "e76cf99065f59ca370de73970dceef8a7448f8eedb10953716c4ac02878af367",
+      "rows": 33,
+      "labels": {
+        "1": 19,
+        "0": 14
+      },
+      "overlap": 0,
+      "training_csv": "consilium/data/synthetic_v03.csv",
+      "training_csv_sha256": "f60ad5a6eda7396c638db8565118e39aa1c049808692f3e67b5d04f536ee1a49"
+    },
+    "context": {
+      "file": "context_holdout_b0_v01.csv",
+      "sha256": "f0e56db161f57af6ab62f44a0151cef107539986e44fa015731720afde470f40",
+      "rows": 44,
+      "labels": {
+        "0": 36,
+        "1": 8
+      },
+      "overlap": 8,
+      "training_csv": "consilium/data/synthetic_v04_core_v2.csv",
+      "training_csv_sha256": "3003638f559027b4325a028416a18a7ce293cea9e3e0ae1abf7641980f4fb4f4"
+    },
+    "beacon": {
+      "file": "beacon_holdout_b0_v01.csv",
+      "sha256": "d17b203ee15233274ece5b26a995f18ef1e1ea4ceae1605d3686f59cb05b8a22",
+      "rows": 48,
+      "labels": {
+        "1": 24,
+        "0": 24
+      },
+      "overlap": 0,
+      "training_csv": "consilium/data/synthetic_v04_beacon.csv",
+      "training_csv_sha256": "1d1518e86ad749d4cebfd32afc7d203c637d9801d4130e288d9aed7453e3e701"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "experiment": "I1_DYNAMIC_GRAPH_FORMAT",
+  "source_graph_sha256": "dcd15e6d944a4ce9a3319f7dd2cf72ef0f3384609a5cb7345ab43c785f109bb1",
+  "migrated_graph_sha256": "a5e6185066c1d06071678896b1fce216208700c8309be5829d44a9eb8716f82b",
+  "migration_checks": 839,
+  "maximum_error": 0.0,
+  "preserved_parameters": 547,
+  "saved_parameter_count": 547,
+  "tested_child_parameters": 549,
+  "test_branch_regressions": 1,
+  "test_branch_saved": false,
+  "production_changed": false
+}

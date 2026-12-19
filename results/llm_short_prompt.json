@@ -1,0 +1,26 @@
+[
+  {
+    "model": "smollm2:1.7b",
+    "total_s": 69.93,
+    "load_s": 4.845,
+    "prompt_s": 30.76,
+    "generation_s": 34.223,
+    "prompt_tokens": 138,
+    "generated_tokens": 58,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"high\",\n  \"threat_type\": \"data exfiltration\",\n  \"explanation\": \"The MQTT protocol is used for publishing sensor data, which could potentially be intercepted and exfiltrated by unauthorized parties.\"\n}"
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "total_s": 60.68,
+    "load_s": 5.059,
+    "prompt_s": 32.633,
+    "generation_s": 22.969,
+    "prompt_tokens": 128,
+    "generated_tokens": 61,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"low\",\n  \"threat_type\": \"Unauthorized access\",\n  \"explanation\": \"The event indicates a low risk due to the use of MQTT for communication and the values being within normal range. The threat is unauthorized access, which is unlikely in this case.\"\n}"
+  }
+]

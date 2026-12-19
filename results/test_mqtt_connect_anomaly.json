@@ -1,0 +1,23 @@
+{
+  "event_id": "TEST-MQTT-CONNECT-001",
+  "source": {
+    "type": "synthetic"
+  },
+  "network": {
+    "client_ip": "192.168.1.77",
+    "target_ip": "192.168.1.10",
+    "target_port": 1883
+  },
+  "mqtt": {
+    "message_type": "CONNECT",
+    "connection_attempts": 30,
+    "rejected_connections": 27,
+    "accepted_connections": 3,
+    "distinct_client_ids": 12,
+    "publish_count": 0
+  },
+  "observations": {
+    "time_window_seconds": 60,
+    "source_ip_count": 1
+  }
+}

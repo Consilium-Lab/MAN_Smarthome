@@ -1,0 +1,12 @@
+{
+  "model": "qwen3:0.6b",
+  "done": true,
+  "done_reason": "length",
+  "total_duration": 131031609967,
+  "load_duration": 3687972321,
+  "prompt_eval_count": 558,
+  "prompt_eval_duration": 64590308000,
+  "eval_count": 160,
+  "eval_duration": 62729851000,
+  "raw_content": "{\n  \"risk_level\": \"medium\",\n  \"threat_type\": \"network\",\n  \"explanation\": \"Моніторинг виявляє 5 різних TCP-портів в інтервалів до 15 с, що може підтримувати порт-сканінг узлів. Підтримання цієї аномалиї може викликати ризик для кібербезпеки.\",\n  \"recommendation\": \"Поверніть увідомлення про порт-сканінг узлів, як цій аномали"
+}

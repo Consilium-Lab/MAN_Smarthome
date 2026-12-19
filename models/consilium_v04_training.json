@@ -1,0 +1,111 @@
+{
+  "version": "0.4",
+  "models": {
+    "core": {
+      "dataset": "consilium/data/synthetic_v04_core.csv",
+      "dataset_sha256": "b27077f47820f18d291e597931409e7bff8910f13558091b3fac5b0c9590c5b6",
+      "features": [
+        "source_type",
+        "scenario_id",
+        "sensor_value",
+        "sensor_present",
+        "unique_port_count",
+        "ports_present",
+        "syn_count",
+        "syn_present",
+        "time_window_seconds",
+        "window_present",
+        "armed",
+        "armed_present",
+        "light_expected_off",
+        "light_expected_off_present",
+        "connection_count",
+        "connection_count_present",
+        "mean_interval_seconds",
+        "mean_interval_present",
+        "interval_cv",
+        "interval_cv_present"
+      ],
+      "samples": 1200,
+      "labels": {
+        "1": 600,
+        "0": 600
+      },
+      "hidden_layers": [
+        32,
+        16
+      ],
+      "random_state": 204,
+      "training_accuracy": 0.9416666666666667,
+      "training_confusion_matrix": [
+        [
+          530,
+          70
+        ],
+        [
+          0,
+          600
+        ]
+      ],
+      "independent_validation": false,
+      "note": "Training fit only, not test accuracy",
+      "label_meaning": {
+        "0": "NORMAL",
+        "1": "ANOMALY"
+      }
+    },
+    "beacon": {
+      "dataset": "consilium/data/synthetic_v04_beacon.csv",
+      "dataset_sha256": "1d1518e86ad749d4cebfd32afc7d203c637d9801d4130e288d9aed7453e3e701",
+      "features": [
+        "source_type",
+        "scenario_id",
+        "sensor_value",
+        "sensor_present",
+        "unique_port_count",
+        "ports_present",
+        "syn_count",
+        "syn_present",
+        "time_window_seconds",
+        "window_present",
+        "armed",
+        "armed_present",
+        "light_expected_off",
+        "light_expected_off_present",
+        "connection_count",
+        "connection_count_present",
+        "mean_interval_seconds",
+        "mean_interval_present",
+        "interval_cv",
+        "interval_cv_present"
+      ],
+      "samples": 400,
+      "labels": {
+        "0": 200,
+        "1": 200
+      },
+      "hidden_layers": [
+        16,
+        8
+      ],
+      "random_state": 204,
+      "training_accuracy": 1.0,
+      "training_confusion_matrix": [
+        [
+          200,
+          0
+        ],
+        [
+          0,
+          200
+        ]
+      ],
+      "independent_validation": false,
+      "note": "Training fit only, not test accuracy",
+      "label_meaning": {
+        "0": "IRREGULAR",
+        "1": "REGULAR"
+      }
+    }
+  }
+}

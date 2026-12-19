@@ -1,0 +1,832 @@
+{
+  "experiment": "J5_ACTIVE_CONTEXT_549_LIVE",
+  "total": 8,
+  "base_correct": 5,
+  "expanded_correct": 8,
+  "corrected": 3,
+  "regressions": 0,
+  "original_parameters": 545,
+  "expanded_parameters": 549,
+  "tests": [
+    {
+      "expected": 1,
+      "event": {
+        "status": "ok",
+        "scenario": "light",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 1,
+        "label": "ANOMALY",
+        "anomaly_probability": 0.9971840075432467,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          2.0,
+          -12.5,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          -12.5
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 0,
+          "base_score": 0.037521728216845504,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            0.9971840075432467,
+            0.0
+          ],
+          "branch_active": [
+            true,
+            false
+          ],
+          "expanded_prediction": 1,
+          "expanded_score": 0.9971840075432467,
+          "production_decision_changed": true
+        },
+        "event_id": "MQTT-25880fe497dd",
+        "source_event_ids": [
+          "MQTT-25880fe497dd"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    },
+    {
+      "expected": 0,
+      "event": {
+        "status": "ok",
+        "scenario": "light",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 0,
+        "label": "NORMAL",
+        "anomaly_probability": 0.10810457127489534,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          2.0,
+          50.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          50.0
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 0,
+          "base_score": 0.10810457127489534,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            0.00018667047841693115,
+            0.0
+          ],
+          "branch_active": [
+            true,
+            false
+          ],
+          "expanded_prediction": 0,
+          "expanded_score": 0.10810457127489534,
+          "production_decision_changed": false
+        },
+        "event_id": "MQTT-48ccb99f1a0a",
+        "source_event_ids": [
+          "MQTT-48ccb99f1a0a"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    },
+    {
+      "expected": 0,
+      "event": {
+        "status": "ok",
+        "scenario": "light",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 0,
+        "label": "NORMAL",
+        "anomaly_probability": 0.013677432065605897,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          2.0,
+          250.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 0,
+          "base_score": 0.013677432065605897,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            7.693616218464444e-05,
+            0.0
+          ],
+          "branch_active": [
+            true,
+            false
+          ],
+          "expanded_prediction": 0,
+          "expanded_score": 0.013677432065605897,
+          "production_decision_changed": false
+        },
+        "event_id": "MQTT-d0bb9c71133b",
+        "source_event_ids": [
+          "MQTT-d0bb9c71133b"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    },
+    {
+      "expected": 1,
+      "event": {
+        "status": "ok",
+        "scenario": "light",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 1,
+        "label": "ANOMALY",
+        "anomaly_probability": 0.9975319811742478,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          2.0,
+          250.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          250.0
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 1,
+          "base_score": 0.9975319811742478,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            7.693616218464444e-05,
+            0.0
+          ],
+          "branch_active": [
+            true,
+            false
+          ],
+          "expanded_prediction": 1,
+          "expanded_score": 0.9975319811742478,
+          "production_decision_changed": false
+        },
+        "event_id": "MQTT-961279198dcc",
+        "source_event_ids": [
+          "MQTT-961279198dcc",
+          "MQTT-b855b7dad8a1"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION",
+          "UNEXPECTED_LIGHT_WHILE_OFF"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    },
+    {
+      "expected": 1,
+      "event": {
+        "status": "ok",
+        "scenario": "door",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 1,
+        "label": "ANOMALY",
+        "anomaly_probability": 0.9963570259360198,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          3.0,
+          -0.3,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.3,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 0,
+          "base_score": 0.0029611992322609052,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            0.0,
+            0.9963570259360198
+          ],
+          "branch_active": [
+            false,
+            true
+          ],
+          "expanded_prediction": 1,
+          "expanded_score": 0.9963570259360198,
+          "production_decision_changed": true
+        },
+        "event_id": "MQTT-20e43447f3cb",
+        "source_event_ids": [
+          "MQTT-20e43447f3cb"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    },
+    {
+      "expected": 0,
+      "event": {
+        "status": "ok",
+        "scenario": "door",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 0,
+        "label": "NORMAL",
+        "anomaly_probability": 0.018426006043043095,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          3.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 0,
+          "base_score": 0.018426006043043095,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            0.0,
+            0.007389708564357572
+          ],
+          "branch_active": [
+            false,
+            true
+          ],
+          "expanded_prediction": 0,
+          "expanded_score": 0.018426006043043095,
+          "production_decision_changed": false
+        },
+        "event_id": "MQTT-2d26b52532a8",
+        "source_event_ids": [
+          "MQTT-2d26b52532a8"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    },
+    {
+      "expected": 1,
+      "event": {
+        "status": "ok",
+        "scenario": "motion",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 1,
+        "label": "ANOMALY",
+        "anomaly_probability": 0.9966872449607288,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          4.0,
+          0.35,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.35,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 0,
+          "base_score": 0.0057684010194135596,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            0.0,
+            0.9966872449607288
+          ],
+          "branch_active": [
+            false,
+            true
+          ],
+          "expanded_prediction": 1,
+          "expanded_score": 0.9966872449607288,
+          "production_decision_changed": true
+        },
+        "event_id": "MQTT-8091f5bc0b21",
+        "source_event_ids": [
+          "MQTT-8091f5bc0b21"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    },
+    {
+      "expected": 1,
+      "event": {
+        "status": "ok",
+        "scenario": "motion",
+        "model_id": "context",
+        "label_type": "anomaly",
+        "prediction": 1,
+        "label": "ANOMALY",
+        "anomaly_probability": 0.9989188370508046,
+        "regularity_probability": null,
+        "feature_names": [
+          "source_type",
+          "scenario_id",
+          "sensor_value",
+          "sensor_present",
+          "unique_port_count",
+          "ports_present",
+          "syn_count",
+          "syn_present",
+          "time_window_seconds",
+          "window_present",
+          "armed",
+          "armed_present",
+          "light_expected_off",
+          "light_expected_off_present",
+          "connection_count",
+          "connection_count_present",
+          "mean_interval_seconds",
+          "mean_interval_present",
+          "interval_cv",
+          "interval_cv_present",
+          "binary_sensor_value",
+          "sensor_armed_interaction",
+          "light_context_active",
+          "light_value_in_context"
+        ],
+        "features": [
+          1.0,
+          4.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "score_kind": "maximum_sigmoid_score",
+        "context_growth": {
+          "status": "ok",
+          "mode": "active",
+          "parameter_count": 549,
+          "graph_sha256": "050f174195daf8d3c01e1f54ccdf8742d38fefe23c9e36266a233bb976cd6887",
+          "base_model_sha256": "e32dbf17e613bab1bc9fc784ad7e6e6a88e849f149c9842abcc91b9cd49c902a",
+          "base_prediction": 1,
+          "base_score": 0.9989188370508046,
+          "branch_ids": [
+            "light_physical_e4",
+            "binary_validity_c6"
+          ],
+          "branch_scores": [
+            0.0,
+            0.007389708564357572
+          ],
+          "branch_active": [
+            false,
+            true
+          ],
+          "expanded_prediction": 1,
+          "expanded_score": 0.9989188370508046,
+          "production_decision_changed": false
+        },
+        "event_id": "MQTT-9fd6c44071ca",
+        "source_event_ids": [
+          "MQTT-9fd6c44071ca",
+          "MQTT-7e6732189064"
+        ],
+        "model": "Consilium v0.4",
+        "detected_rules": [
+          "SENSOR_OBSERVATION",
+          "MOTION_WHILE_ARMED"
+        ],
+        "disagreement": false,
+        "cloud_ai": {
+          "status": "not_connected"
+        }
+      }
+    }
+  ]
+}

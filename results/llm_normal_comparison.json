@@ -1,0 +1,49 @@
+[
+  {
+    "model_requested": "deepseek-r1:1.5b",
+    "model_reported": "deepseek-r1:1.5b",
+    "elapsed_seconds": 127.29,
+    "load_seconds": 4.679,
+    "eval_seconds": 70.541,
+    "eval_tokens": 160,
+    "done_reason": "length",
+    "valid_json": false,
+    "answer": "",
+    "thinking": "Okay, so I'm trying to figure out the risk level for this event. Let me start by understanding what's given. The event is from TEST-NORMAL-MQTT-001, and the source is synthetic, which probably means it's not from a real device. The network details show that the client IP is 192.168.1.50 and the target IP is 192.168.1.10, with the target port being 1883. The MQTT message type is PUBLISH, topic is android/sensor, and the payload is an android sensor accelerometer with values [0.12, -0.08, 9.79, 0.01, -",
+    "parsed": null
+  },
+  {
+    "model_requested": "smollm2:1.7b",
+    "model_reported": "smollm2:1.7b",
+    "elapsed_seconds": 113.82,
+    "load_seconds": 5.885,
+    "eval_seconds": 30.591,
+    "eval_tokens": 71,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"low\",\n  \"threat_type\": \"none\",\n  \"explanation\": \"Normal sensor activity is not an attack. The event is a synthetic MQTT message with a publish to the android/sensor topic. The payload contains sensor data for accelerometer_uncalibrated type.\"\n}",
+    "thinking": null,
+    "parsed": {
+      "risk_level": "low",
+      "threat_type": "none",
+      "explanation": "Normal sensor activity is not an attack. The event is a synthetic MQTT message with a publish to the android/sensor topic. The payload contains sensor data for accelerometer_uncalibrated type."
+    }
+  },
+  {
+    "model_requested": "qwen2.5:1.5b",
+    "model_reported": "qwen2.5:1.5b",
+    "elapsed_seconds": 98.42,
+    "load_seconds": 6.243,
+    "eval_seconds": 22.353,
+    "eval_tokens": 33,
+    "done_reason": "stop",
+    "valid_json": true,
+    "answer": "{\n  \"risk_level\": \"low\",\n  \"threat_type\": \"none\",\n  \"explanation\": \"正常传感器活动，未发现异常\"\n}",
+    "thinking": null,
+    "parsed": {
+      "risk_level": "low",
+      "threat_type": "none",
+      "explanation": "正常传感器活动，未发现异常"
+    }
+  }
+]

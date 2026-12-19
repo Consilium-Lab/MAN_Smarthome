@@ -1,0 +1,23 @@
+{
+  "experiment": "297.12",
+  "origin_event_id": "MQTT-0d569da36485",
+  "baseline_sha256": "f882a732a759670076779a4a7d991caeb6c41b28c56629b51ae3fe3670880b34",
+  "staged_candidate_sha256": "0e6cebef43a56759bb96c6e7995d4d40c21f2839db53bd15c5c48d3859ce80b4",
+  "learning_rate_init": 0.00045,
+  "adam_current_lr_after_fit": 0.00032545383251007126,
+  "training_batch_total": 20,
+  "class_0": 10,
+  "class_1": 10,
+  "baseline_diagnostic_correct": 42,
+  "candidate_diagnostic_correct": 44,
+  "diagnostic_total": 44,
+  "new_regression_rows": [],
+  "corrected_rows": [
+    39,
+    40
+  ],
+  "independent_validation": false,
+  "deployment_approved": false,
+  "production_replaced": false,
+  "note": "Synthetic diagnostic data was previously used for LR tuning; candidate fails 99.999 light."
+}

@@ -1,0 +1,43 @@
+{
+  "event_id": "ACC-A",
+  "source": {
+    "type": "pcap"
+  },
+  "mqtt": {
+    "message_type": "PUBLISH",
+    "topic": "android/sensor"
+  },
+  "observations": {
+    "sensor_type": "android.sensor.accelerometer_uncalibrated",
+    "measurement_unit": "m/s^2",
+    "sample_count": 314,
+    "duration_seconds": 61.133,
+    "axes": {
+      "x": {
+        "min": 0.2486,
+        "max": 0.2629,
+        "mean": 0.2573,
+        "std": 0.002
+      },
+      "y": {
+        "min": 0.0655,
+        "max": 0.0808,
+        "mean": 0.0738,
+        "std": 0.0027
+      },
+      "z": {
+        "min": 9.7878,
+        "max": 9.8264,
+        "mean": 9.8232,
+        "std": 0.0024
+      }
+    },
+    "acceleration_magnitude": {
+      "min": 9.7913,
+      "max": 9.8301,
+      "mean": 9.8268,
+      "std": 0.0024
+    }
+  },
+  "detected_rules": []
+}
